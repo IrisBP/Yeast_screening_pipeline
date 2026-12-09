@@ -20,10 +20,12 @@ EXP_ID="p${p}rep${rep}"
 WORKDIR="/cluster/scratch/ibarbier/$EXP_DAY/"
 RESULTSDIR="${WORKDIR}Results/"
 IMGDIR="${WORKDIR}Images/"
+MASKDIR="${WORKDIR}masks/"
 PIFIA_DIR="${WORKDIR}PIFIA/"
 
 SOURCEIMG="/nfs/nas22/fs2202/biol_bc_barral_2/ibarbier/2026_GFP_screen/$EXP_DAY/$EXP_DAY/Images/"
 SOURCEDES="/nfs/nas22/fs2202/biol_bc_barral_2/ibarbier/2026_GFP_screen/${EXP_DAY}/Results/"
+SOURCEMASK="/nfs/nas22/fs2202/biol_bc_barral_2/ibarbier/2026_GFP_screen/$EXP_DAY/$EXP_DAY/masks/"
 
 SLURM_OUT="/cluster/scratch/ibarbier/slurm_out/"
 
@@ -49,6 +51,7 @@ if [ ! -d "$RESULTSDIR" ]; then
   echo "-- $RESULTSDIR does not exist. Copying data now"
   mkdir $WORKDIR
   cp -R $SOURCEDES $WORKDIR
+  cp -R $SOURCEIMG $WORKDIR
   cp -R $SOURCEIMG $WORKDIR
   mkdir $PIFIA_DIR
 else
