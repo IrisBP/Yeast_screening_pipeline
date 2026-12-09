@@ -25,11 +25,9 @@ def decode_img_py_func(file_path1, file_path_mask, crop_size,  do_mask=True):
     # open the image from path, get x and y coordinate and crop the image to crop size 
     # apply the mask if needed 
     # return img 
-
    
     crop_size=int(crop_size.numpy())
   
-
     if do_mask:
         file_path_mask = file_path_mask.numpy()
         file_path_mask = file_path_mask.decode()

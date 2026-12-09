@@ -28,13 +28,17 @@ EXP_ID="p${p}rep${rep}"
 WORKDIR="/cluster/scratch/ibarbier/$EXP_DAY/"
 RESULTSDIR="${WORKDIR}PIFIA/"
 IMGDIR="${WORKDIR}Images/"
+MASKDIR="${WORKDIR}masks/"
 
 CODEDIR="/cluster/home/ibarbier/Yeast_screening_pipeline"
 
 POS_ARRAY="${WORKDIR}arrayID.csv"
 
 CODEFILE="${CODEDIR}/python_scripts/P6_PIFIA.py"
+CROPSIZE=128 
+DO_MASK="True"
 echo "running ${CODEFILE}"
+echo "Crop size = ${CROPSIZE} - Masking = ${DO_MASK}"
 
 #================ Conda environment =======================
 # activate the conda environment 
@@ -83,7 +87,7 @@ do
     echo "Start time : $now"
 
     # start the snakemake pipeline 
-    python $CODEFILE -i $IMGDIR -d $DESDIR -o $RESULTSDIR
+    python $CODEFILE -i $IMGDIR -d $DESDIR -o $RESULTSDIR -m $MASKDIR -c $CROPSIZE -dm $DO_MASK
 
     now="$(date +"%T")"
     echo "End time : $now"
