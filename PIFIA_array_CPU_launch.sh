@@ -50,9 +50,12 @@ echo "Images and results status: "
 if [ ! -d "$RESULTSDIR" ]; then
   echo "-- $RESULTSDIR does not exist. Copying data now"
   mkdir $WORKDIR
+  echo "------ Copying $SOURCEDES"
   cp -R $SOURCEDES $WORKDIR
+  echo "------ Copying $SOURCEIMG"
   cp -R $SOURCEIMG $WORKDIR
-  cp -R $SOURCEIMG $WORKDIR
+  echo "------ Copying $SOURCEMASK"
+  cp -R $SOURCEMASK $WORKDIR
   mkdir $PIFIA_DIR
 else
   echo "-- Data already copied from source"
