@@ -51,7 +51,7 @@ def PIFIA(input_path, img_path, mask_path,  output_dir, crop_size, do_mask, mode
         df_to_concat.append(df)
         df_out=pd.concat(df_to_concat)
         path_to_description=input_path.split('.csv')[0]
-        df_out.to_csv(f'{path_to_description}2.csv', index=False)
+        df_out.to_csv(f'{path_to_description}3.csv', index=False)
     return 
 
 
