@@ -64,7 +64,7 @@ def decode_img_py_func(file_path1, file_path_mask, crop_size,  do_mask=True):
     im=normalize(im)
     if do_mask: 
         im = im*mask
-        print('Mask applied - crop size = '+crop_size)
+        print('Mask applied - crop size = '+str(crop_size))
     im = im.crop((loc_left, loc_upper, loc_right, loc_lower)) 
     im = im.resize((64, 64))  # Rescale back to 64x64
     im = np.array(im).reshape(64,64,1)
