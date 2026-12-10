@@ -16,8 +16,7 @@ def normalize(im):
     M=i.max()
     norm_i=((i-m)/(M-m))*800
     round_i = np.round(norm_i).astype(np.uint16)
-    i=Image.fromarray(round_i)
-    return i
+    return round_i
 
 
 
@@ -65,6 +64,7 @@ def decode_img_py_func(file_path1, file_path_mask, crop_size,  do_mask=True):
     if do_mask: 
         im = im*mask
         print('Mask applied - crop size = '+str(crop_size))
+    im=Image.fromarray(im)
     im = im.crop((loc_left, loc_upper, loc_right, loc_lower)) 
     im = im.resize((64, 64))  # Rescale back to 64x64
     im = np.array(im).reshape(64,64,1)
