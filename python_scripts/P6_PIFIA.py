@@ -46,10 +46,11 @@ def PIFIA(input_path, img_path, mask_path,  output_dir, crop_size, do_mask, mode
         np.save(output_path, protein_features)
 
         # add the results to dataframe as a new column and save it 
+        df['PIFIA_parameters']=[(crop_size, do_mask) for i in protein_features]
         df['PIFIA']=[i for i in protein_features]
         df_to_concat.append(df)
         df_out=pd.concat(df_to_concat)
-        path_to_description=input_path.split('.cs')[0]
+        path_to_description=input_path.split('.csv')[0]
         df_out.to_csv(f'{path_to_description}2.csv', index=False)
     return 
 
