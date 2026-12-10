@@ -73,7 +73,7 @@ parser.add_argument('-m', '--mask-path', type=str, help='Path to folder with the
 parser.add_argument('-n', '--num-classes', type=int, default=4049,
                     help='Number of classes in the training set. Default is 4049.')
 parser.add_argument('-c', '--crop-size', type=int, default=64, help="Single-cell crop size. Default is 64.")
-parser.add_argument('-dm', '--do-mask', type=int, default=False, help="Mask the images")
+parser.add_argument('-dm', '--do-mask', type=str, default=False, help="Mask the images")
 parser.add_argument('-o', '--output-dir', type=str, default="./pifia_out", help="Folder where to save single-cell feature profiles.")
 
 args = parser.parse_args()
@@ -85,6 +85,7 @@ crop_size = int(args.crop_size )# crop size
 do_mask = bool(args.do_mask )# masking the images
 output_dir= args.output_dir # path to output directory
 num_classes = args.num_classes
+print(do_mask, type(do_mask))
 
 # ########### this should be part of the snakemake pipeline 
 # Make output directory
