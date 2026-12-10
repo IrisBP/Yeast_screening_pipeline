@@ -34,7 +34,7 @@ def PIFIA(input_path, img_path, mask_path,  output_dir, crop_size, do_mask, mode
             img=f'{img_path}{exp}_{pos}ch2t{time}.tiff'.format()
             msk=f'{mask_path}{exp}_{pos}t{time}.tif'.format()
             cell_path = f'{img}_X_{center_x}_Y_{center_y}'
-            msk_path = f'{msk}_CellID_{cellID}'
+            msk_path = f'{msk}_ID_{cellID}'
             imgs_path.append(cell_path)
             masks_path.append(msk_path)
 
