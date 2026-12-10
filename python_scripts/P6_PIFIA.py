@@ -18,6 +18,7 @@ def PIFIA(input_path, img_path, mask_path,  output_dir, crop_size, do_mask, mode
     df_main = pd.read_csv(input_path)
     df_to_concat=[]
     for t in np.unique(df_main['time']):
+        print('Looking at time '+str(t))
         df=df_main[df_main['time']==t]
         df=df.reset_index(drop=True)
 
@@ -99,6 +100,6 @@ if not os.path.exists(output_dir):
 model = models.pifia_network(num_classes, k=1, num_features=64, dense1_size=128, last_block=True)
 path_to_weights='/cluster/home/ibarbier/Yeast_screening_pipeline/python_scripts/pretrained_weights/pifia_weights_i0'
 model.load_weights(path_to_weights).expect_partial()
-
+print('Model loaded')
 PIFIA(input_path, img_path, mask_path, output_dir, crop_size, do_mask,  model)
 

@@ -131,7 +131,7 @@ def get_dataset_from_lists(imgs_path, masks_path, labels, crop_size, do_mask, ba
     # for c_path, c_array in path_to_cell_array.items():
     #     path_to_cell_array_list.append((c_path, c_array))
     #[f1] = file_paths_tuple, f_mask = file_path_mask, label, seek_ch, num_classes, do_mask=True, onehot=True):
-
+    print('ready to map dataset')
     dataset = dataset.map(lambda f1,f_mask,l: process_path_py_func([f1],f_mask,l, crop_size, do_mask,onehot), \
                             num_parallel_calls=tf.data.experimental.AUTOTUNE)
     
@@ -167,16 +167,17 @@ def get_features(images, model, average=True):
 def get_features_from_protein_single_position(imgs_path, masks_path, crop_size,  model, do_mask=False, average=True):
 
     labels_val = [0]*len(imgs_path) # list of nb cells x 0
+    print('Checkpoint 1')
     dataset_protein = get_dataset_from_lists(imgs_path, masks_path, labels_val, crop_size,
                                                               do_mask, standardize=True,
                                                              onehot=True, batch_size=64)
 
     # create a dataset with path to images, function to open the images and crop them + emtpy labels 
-    
+    print('Checkpoint 2')
     images = get_all_images_from_dataset(dataset_protein)
   
     # extract the images only from the DS 
-    
+    print('Checkpoint 3')
     features = get_features(images, model, average)
   
     #apply the model to all images and average the features if true 
